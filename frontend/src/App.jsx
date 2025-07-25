@@ -4,26 +4,39 @@ import Login from './pages/login';
 import Productos from './pages/productos';
 import Categorias from './pages/categorias';
 import Movimientos from './pages/movimientos';
-import { AuthProvider } from './context/AuthContext';
 import SingUp from './pages/signUp.jsx';
-import { FloatingThemeToggle } from './components/FloatingThemeToggle';
-//import './styles/theme-override.css'; // Importar DESPUÉS de variable.css
+import Empresa from './pages/empresa.jsx'
+import AuthSuccess from './components/AuthSuccess';
+import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
+import ThemeToggle from './components/ThemeToggle';
+
+// Importar estilos del sistema de temas PRIMERO
+import './styles/theme-system.css';
+// Después tus otros estilos específicos si los tienes
+// import './styles/theme-override.css';
 
 function App() {
     return (
-        <AuthProvider>
-            <Router>
-                <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/productos" element={<Productos />} />
-                    <Route path="/categorias" element={<Categorias />} />
-                    <Route path="/movimientos" element={<Movimientos />} />
-                    <Route path="/login/create" element={<SingUp />} />
-                </Routes>
-                <FloatingThemeToggle />
-            </Router>
-        </AuthProvider>
+        <ThemeProvider>
+            <AuthProvider>
+                <Router>
+                    {/* Botón flotante de cambio de tema disponible en todas las páginas */}
+                    <ThemeToggle />
+                    
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/login" element={<Login />} />
+                        <Route path="/productos" element={<Productos />} />
+                        <Route path="/categorias" element={<Categorias />} />
+                        <Route path="/movimientos" element={<Movimientos />} />
+                        <Route path="/register" element={<SingUp />} />
+                        <Route path="/empresa" element={<Empresa />} />
+                        <Route path="/auth-success" element={<AuthSuccess />} />
+                    </Routes>
+                </Router>
+            </AuthProvider>
+        </ThemeProvider>
     );
 }
 

@@ -309,7 +309,6 @@ export default function Categorias() {
                             <th className="categorias-table-header">ID</th>
                             <th className="categorias-table-header">Nombre</th>
                             <th className="categorias-table-header">Descripción</th>
-                            <th className="categorias-table-header">ID Usuario</th>
                             <th className="categorias-table-header">Acciones</th>
                         </tr>
                     </thead>
@@ -319,7 +318,6 @@ export default function Categorias() {
                                 <td className="categorias-table-data">{categoria.id}</td>
                                 <td className="categorias-table-data">{categoria.nombre}</td>
                                 <td className="categorias-table-data">{categoria.descripcion || 'Sin descripción'}</td>
-                                <td className="categorias-table-data">{categoria.idUsuario || 'Global'}</td>
                                 <td className="categorias-table-data categorias-actions-cell">
                                     <button
                                         onClick={() => handleEdit(categoria)}

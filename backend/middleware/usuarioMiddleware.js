@@ -1,4 +1,7 @@
 // middleware/auth.middleware.js
+
+//----------VERSIÓN CON ID EMPRESA EN EL JWT:
+
 const jwt = require('jsonwebtoken');
 const dotenv = require('dotenv');
 
@@ -6,24 +9,20 @@ const dotenv = require('dotenv');
 dotenv.config();
 
 // Misma clave secreta que usas en el login
-const secretWord = process.env.JWT_SECRET; //Antes: 'palabra' (hardcodeado)
+const secretWord = process.env.JWT_SECRET;
 
 const authenticateToken = (req, res, next) => {
-  // Debug: mostrar todos los headers
   console.log('Headers recibidos:', req.headers);
   
-  // Obtener el token del header Authorization
   const authHeader = req.headers['authorization'];
   console.log('Authorization header:', authHeader);
   
   let token;
 
   if (authHeader) {
-    // Si empieza con "Bearer ", extraer el token
     if (authHeader.startsWith('Bearer ')) {
       token = authHeader.split(' ')[1];
     } else {
-      // Si no tiene "Bearer ", usar todo el header como token
       token = authHeader;
     }
   }
@@ -42,46 +41,35 @@ const authenticateToken = (req, res, next) => {
       return res.status(403).json({ error: 'Token inválido o expirado' });
     }
     
-    // Agregar la información del usuario al request
-    req.user = user;
+    req.user = {
+      userId: user.userId,
+      username: user.username,
+      role: user.role,
+      permissions: user.permissions,
+      empresaId: user.empresaId || user.idEmpresa
+    };
     console.log('Usuario agregado a req.user:', req.user);
     next();
   });
 };
 
-// Middleware para verificar roles específicos
-const requireRole = (allowedRoles) => {
-  return (req, res, next) => {
-    if (!req.user) {
-      return res.status(401).json({ error: 'Usuario no autenticado' });
-    }
+//Modificaciones de GOOGLE----------
+/*app.use(cors({
+  origin: 'http://localhost:3000', // URL de tu frontend Vite / Antes: 5173
+  credentials: true
+}));
+app.use(express.json());
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'tu-secret-key',
+  resave: false,
+  saveUninitialized: false,
+  cookie: { secure: false } // true en producción con HTTPS
+}));
 
-    if (!allowedRoles.includes(req.user.role)) {
-      return res.status(403).json({ error: 'No tienes permisos suficientes' });
-    }
-
-    next();
-  };
-};
-
-// Middleware para verificar usuario específico
-const requireUser = (req, res, next) => {
-  if (!req.user) {
-    return res.status(401).json({ error: 'Usuario no autenticado' });
-  }
-
-  // Verificar si el usuario puede acceder a sus propios datos
-  const requestedUserId = req.params.userId || req.body.userId;
-  
-  if (req.user.role !== 'admin' && req.user.userId !== requestedUserId) {
-    return res.status(403).json({ error: 'Solo puedes acceder a tus propios datos' });
-  }
-
-  next();
-};
+app.use(passport.initialize());
+app.use(passport.session());*/
+//-----------------------
 
 module.exports = {
-  authenticateToken,
-  requireRole,
-  requireUser
+  authenticateToken
 };

@@ -1,4 +1,5 @@
 const { DataTypes, Model } = require('sequelize');
+
 class Producto extends Model {}
 
 function initProducto(sequelize) {
@@ -12,9 +13,9 @@ function initProducto(sequelize) {
       type: DataTypes.STRING,
       allowNull: false
     },
-    //descripcion: {
-    //  type: DataTypes.STRING
-    //},
+    descripcion: {
+      type: DataTypes.STRING
+    },
     precioCompra: {
       type: DataTypes.DECIMAL(10, 2),
       allowNull: false
@@ -35,11 +36,10 @@ function initProducto(sequelize) {
       type: DataTypes.BOOLEAN,
       defaultValue: true
     },
-    idUsuario: {
-    type: DataTypes.INTEGER,
-    allowNull: false
+    idEmpresa: {
+      type: DataTypes.INTEGER,
+      allowNull: false
     }
-
   }, {
     sequelize,
     modelName: 'Producto',

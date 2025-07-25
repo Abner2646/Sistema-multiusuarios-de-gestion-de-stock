@@ -490,7 +490,6 @@ export default function Productos() {
                             <th>Precio Venta</th>
                             <th>Stock</th>
                             <th>Categoría</th>
-                            <th>Estado</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
@@ -503,11 +502,6 @@ export default function Productos() {
                                 <td>${producto.precioVenta}</td>
                                 <td>{producto.stock}</td>
                                 <td>{getNombreCategoria(producto.idCategoria)}</td>
-                                <td>
-                                    <span className={producto.activo ? 'status-active' : 'status-inactive'}>
-                                        {producto.activo ? 'Activo' : 'Inactivo'}
-                                    </span>
-                                </td>
                                 <td className="actions-cell">
                                     <button
                                         onClick={() => handleEdit(producto)}

@@ -11,6 +11,8 @@ const productoModel = require('../models/producto.model')
 const categoriaModel = require('./categoria.model.js')
 const movimientoModel = require('./movimiento.model.js')
 const userModel = require('./user.model.js')
+const empresaModel = require('./empresa.model.js');
+const { use } = require('react');
 
 // Conexión a la base de datos
 const sequelize = new Sequelize(
@@ -33,6 +35,7 @@ const Producto = productoModel(sequelize);
 const Categoria = categoriaModel(sequelize);
 const Movimiento = movimientoModel(sequelize);
 const User = userModel(sequelize)
+const Empresa = empresaModel(sequelize)
 
 // Relaciones entre tablas
 User.hasMany(Producto, { foreignKey: 'idUsuario' });
@@ -54,6 +57,7 @@ module.exports = {
   Producto,
   Categoria,
   Movimiento,
-  User
+  User,
+  Empresa
 };
 

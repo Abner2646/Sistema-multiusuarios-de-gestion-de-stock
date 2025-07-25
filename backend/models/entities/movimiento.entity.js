@@ -32,7 +32,7 @@ function initMovimiento(sequelize) {
       type: DataTypes.INTEGER,
       allowNull: false
     },
-    idProveedor: {
+    idEmpresa: {
       type: DataTypes.INTEGER,
       allowNull: true
     }

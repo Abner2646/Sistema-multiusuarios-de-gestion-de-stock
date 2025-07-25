@@ -16,9 +16,9 @@ function initCategoria(sequelize) {
     descripcion: {
       type: DataTypes.STRING
     },
-    idUsuario: {
+    idEmpresa: {
     type: DataTypes.INTEGER,
-    allowNull: true //puede ser null si algunas son globales
+    allowNull: false
     }
   }, {
     sequelize,

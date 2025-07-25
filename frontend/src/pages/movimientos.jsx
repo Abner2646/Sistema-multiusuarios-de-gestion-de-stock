@@ -1,10 +1,11 @@
 import { useEffect, useState, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import '../styles/movimientos.css'; // Importación del archivo CSS
+import '../styles/movimientos.css';
 
 export default function Movimientos() {
     const [movimientos, setMovimientos] = useState([]);
+    const [productos, setProductos] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [showForm, setShowForm] = useState(false);
@@ -12,11 +13,12 @@ export default function Movimientos() {
         tipo: 'entrada',
         cantidad: '',
         observaciones: '',
-        fecha: new Date().toISOString().slice(0, 16), // formato datetime-local
+        fecha: new Date().toISOString().slice(0, 16),
         idProducto: '',
-        idProveedor: ''
     });
     const [formLoading, setFormLoading] = useState(false);
+    const [currentPage, setCurrentPage] = useState(1);
+    const itemsPerPage = 10;
     const { user } = useContext(AuthContext);
     const navigate = useNavigate();
 
@@ -26,7 +28,7 @@ export default function Movimientos() {
             return;
         }
 
-        const fetchMovimientos = async () => {
+        const fetchData = async () => {
             try {
                 setLoading(true);
                 setError(null);
@@ -38,34 +40,51 @@ export default function Movimientos() {
                     return;
                 }
                 
-                const res = await fetch('http://localhost:3001/api/movimientos', {
+                // Obtener movimientos
+                const movimientosRes = await fetch('http://localhost:3001/api/movimientos', {
                     headers: {
                         'Authorization': `Bearer ${token}`,
                         'Content-Type': 'application/json'
                     }
                 });
                 
-                if (res.status === 401 || res.status === 403) {
+                if (movimientosRes.status === 401 || movimientosRes.status === 403) {
                     localStorage.removeItem('token');
                     navigate('/login');
                     return;
                 }
                 
-                if (!res.ok) {
+                if (!movimientosRes.ok) {
                     throw new Error('Error al obtener movimientos');
                 }
                 
-                const data = await res.json();
-                setMovimientos(data);
+                const movimientosData = await movimientosRes.json();
+                setMovimientos(movimientosData);
+                
+                // Obtener productos
+                const productosRes = await fetch('http://localhost:3001/api/productos', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (!productosRes.ok) {
+                    throw new Error('Error al obtener productos');
+                }
+                
+                const productosData = await productosRes.json();
+                setProductos(productosData);
+                
             } catch (error) {
-                console.error('Error fetching movimientos:', error);
+                console.error('Error fetching data:', error);
                 setError(error.message);
             } finally {
                 setLoading(false);
             }
         };
 
-        fetchMovimientos();
+        fetchData();
     }, [user, navigate]);
 
     const handleInputChange = (e) => {
@@ -79,6 +98,7 @@ export default function Movimientos() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setFormLoading(true);
+        setError(null);
         
         try {
             const token = localStorage.getItem('token');
@@ -88,14 +108,14 @@ export default function Movimientos() {
                 return;
             }
 
-            // Validaciones básicas
+            // Validaciones
             if (!formData.tipo || !formData.cantidad || !formData.idProducto) {
-                alert('Por favor completa todos los campos obligatorios');
+                setError('Por favor completa todos los campos obligatorios');
                 return;
             }
 
-            if (parseInt(formData.cantidad) <= 0) {
-                alert('La cantidad debe ser mayor a 0');
+            if (isNaN(formData.cantidad) || parseInt(formData.cantidad) <= 0) {
+                setError('La cantidad debe ser un número mayor a 0');
                 return;
             }
 
@@ -105,8 +125,6 @@ export default function Movimientos() {
                 observaciones: formData.observaciones.trim() || null,
                 fecha: formData.fecha ? new Date(formData.fecha).toISOString() : new Date().toISOString(),
                 idProducto: parseInt(formData.idProducto),
-                idUsuario: user.id, // Agregar el ID del usuario autenticado
-                idProveedor: formData.idProveedor ? parseInt(formData.idProveedor) : null
             };
 
             const res = await fetch('http://localhost:3001/api/movimientos', {
@@ -131,18 +149,45 @@ export default function Movimientos() {
 
             const movimientoResponse = await res.json();
             
-            // Agregar el nuevo movimiento a la lista
             setMovimientos(prev => [...prev, movimientoResponse]);
-            alert('Movimiento creado exitosamente');
-            
-            // Limpiar el formulario y resetear estado
             resetForm();
             
         } catch (error) {
-            console.error('Error with movimiento:', error);
-            alert(`Error al crear el movimiento: ${error.message}`);
+            console.error('Error creating movimiento:', error);
+            setError(error.message);
         } finally {
             setFormLoading(false);
+        }
+    };
+
+    const handleDelete = async (id) => {
+        if (!window.confirm('¿Estás seguro de eliminar este movimiento? Esto afectará el stock del producto.')) {
+            return;
+        }
+
+        try {
+            const token = localStorage.getItem('token');
+            const res = await fetch(`http://localhost:3001/api/movimientos/${id}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                }
+            });
+
+            if (res.status === 401 || res.status === 403) {
+                localStorage.removeItem('token');
+                navigate('/login');
+                return;
+            }
+
+            if (!res.ok) {
+                throw new Error('Error al eliminar el movimiento');
+            }
+
+            setMovimientos(prev => prev.filter(mov => mov.id !== id));
+        } catch (error) {
+            console.error('Error deleting movimiento:', error);
+            setError(error.message);
         }
     };
 
@@ -153,211 +198,195 @@ export default function Movimientos() {
             observaciones: '',
             fecha: new Date().toISOString().slice(0, 16),
             idProducto: '',
-            idProveedor: ''
         });
         setShowForm(false);
+        setError(null);
     };
 
     const formatDate = (dateString) => {
         if (!dateString) return 'Sin fecha';
-        return new Date(dateString).toLocaleString('es-ES');
+        const options = {
+            year: 'numeric', 
+            month: '2-digit', 
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+        };
+        return new Date(dateString).toLocaleString('es-ES', options);
     };
 
-    const getTipoColor = (tipo) => {
+    const getTipoClass = (tipo) => {
         switch(tipo) {
-            case 'entrada': return 'movimientos-tipo-entrada';
-            case 'salida': return 'movimientos-tipo-salida';
-            case 'ajuste': return 'movimientos-tipo-ajuste';
-            default: return 'movimientos-tipo-default';
+            case 'entrada': return 'entrada';
+            case 'salida': return 'salida';
+            case 'ajuste': return 'ajuste';
+            default: return '';
         }
     };
 
-    if (loading) {
-        return (
-            <div id="movimientos-container">
-                <h1 className="movimientos-title">Lista de Movimientos</h1>
-                <p className="movimientos-loading-message">Cargando movimientos...</p>
-            </div>
-        );
-    }
+    // Paginación
+    const indexOfLastItem = currentPage * itemsPerPage;
+    const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+    const currentMovimientos = movimientos.slice(indexOfFirstItem, indexOfLastItem);
+    const totalPages = Math.ceil(movimientos.length / itemsPerPage);
 
-    if (error) {
-        return (
-            <div id="movimientos-container">
-                <h1 className="movimientos-title">Lista de Movimientos</h1>
-                <p className="movimientos-error-message">Error: {error}</p>
-                <button className="movimientos-button-home" onClick={() => navigate('/')}>Volver al Home</button>
-            </div>
-        );
+    if (loading) {
+        return <div>Cargando movimientos...</div>;
     }
 
     return (
-        <div id="movimientos-container">
-            <h1 className="movimientos-title">Lista de Movimientos</h1>
+        <div>
+            <h1>Lista de Movimientos</h1>
             
-            <div className="movimientos-button-container">
-                <button 
-                    onClick={() => setShowForm(!showForm)}
-                    className={showForm ? 'movimientos-button-cancel' : 'movimientos-button-add'}
-                >
-                    {showForm ? 'Cancelar' : 'Agregar Nuevo Movimiento'}
-                </button>
-            </div>
+            <button onClick={() => setShowForm(!showForm)}>
+                {showForm ? 'Cancelar' : 'Agregar Nuevo Movimiento'}
+            </button>
 
             {showForm && (
-                <div className="movimientos-form-card">
-                    <h2 className="movimientos-form-title">Crear Nuevo Movimiento</h2>
-                    <form onSubmit={handleSubmit} className="movimientos-form">
-                        <div className="movimientos-form-grid">
-                            <div className="movimientos-form-group">
-                                <label htmlFor="tipo" className="movimientos-label">Tipo *</label>
-                                <select
-                                    id="tipo"
-                                    name="tipo"
-                                    value={formData.tipo}
-                                    onChange={handleInputChange}
-                                    required
-                                    className="movimientos-input"
-                                >
-                                    <option value="entrada">Entrada</option>
-                                    <option value="salida">Salida</option>
-                                    <option value="ajuste">Ajuste</option>
-                                </select>
-                            </div>
-
-                            <div className="movimientos-form-group">
-                                <label htmlFor="cantidad" className="movimientos-label">Cantidad *</label>
-                                <input
-                                    type="number"
-                                    id="cantidad"
-                                    name="cantidad"
-                                    value={formData.cantidad}
-                                    onChange={handleInputChange}
-                                    min="1"
-                                    required
-                                    className="movimientos-input"
-                                />
-                            </div>
-
-                            <div className="movimientos-form-group">
-                                <label htmlFor="idProducto" className="movimientos-label">ID Producto *</label>
-                                <input
-                                    type="number"
-                                    id="idProducto"
-                                    name="idProducto"
-                                    value={formData.idProducto}
-                                    onChange={handleInputChange}
-                                    min="1"
-                                    required
-                                    className="movimientos-input"
-                                />
-                            </div>
-
-                            <div className="movimientos-form-group">
-                                <label htmlFor="idProveedor" className="movimientos-label">ID Proveedor</label>
-                                <input
-                                    type="number"
-                                    id="idProveedor"
-                                    name="idProveedor"
-                                    value={formData.idProveedor}
-                                    onChange={handleInputChange}
-                                    min="1"
-                                    className="movimientos-input"
-                                />
-                            </div>
-
-                            <div className="movimientos-form-group">
-                                <label htmlFor="fecha" className="movimientos-label">Fecha y Hora</label>
-                                <input
-                                    type="datetime-local"
-                                    id="fecha"
-                                    name="fecha"
-                                    value={formData.fecha}
-                                    onChange={handleInputChange}
-                                    className="movimientos-input"
-                                />
-                            </div>
-
-                            <div className="movimientos-form-group">
-                                <label htmlFor="observaciones" className="movimientos-label">Observaciones</label>
-                                <textarea
-                                    id="observaciones"
-                                    name="observaciones"
-                                    value={formData.observaciones}
-                                    onChange={handleInputChange}
-                                    rows="3"
-                                    className="movimientos-textarea"
-                                />
-                            </div>
+                <div>
+                    <h2>Crear Nuevo Movimiento</h2>
+                    {error && <div style={{color: 'red'}}>{error}</div>}
+                    <form onSubmit={handleSubmit}>
+                        <div>
+                            <label>Tipo *</label>
+                            <select
+                                name="tipo"
+                                value={formData.tipo}
+                                onChange={handleInputChange}
+                                required
+                            >
+                                <option value="entrada">Entrada</option>
+                                <option value="salida">Salida</option>
+                                <option value="ajuste">Ajuste</option>
+                            </select>
                         </div>
 
-                        <div className="movimientos-form-actions">
-                            <button 
-                                type="submit" 
-                                disabled={formLoading}
-                                className={formLoading ? 'movimientos-button-submit-disabled' : 'movimientos-button-submit'}
-                            >
-                                {formLoading ? 'Creando...' : 'Crear Movimiento'}
-                            </button>
-                            <button 
-                                type="button" 
-                                onClick={resetForm}
-                                className="movimientos-button-secondary"
-                            >
-                                Cancelar
-                            </button>
+                        <div>
+                            <label>Cantidad *</label>
+                            <input
+                                type="number"
+                                name="cantidad"
+                                value={formData.cantidad}
+                                onChange={handleInputChange}
+                                min="1"
+                                required
+                            />
                         </div>
+
+                        <div>
+                            <label>Producto *</label>
+                            <select
+                                name="idProducto"
+                                value={formData.idProducto}
+                                onChange={handleInputChange}
+                                required
+                            >
+                                <option value="">Seleccione un producto</option>
+                                {productos.map(producto => (
+                                    <option key={producto.id} value={producto.id}>
+                                        {producto.nombre} (ID: {producto.id})
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>Fecha y Hora</label>
+                            <input
+                                type="datetime-local"
+                                name="fecha"
+                                value={formData.fecha}
+                                onChange={handleInputChange}
+                            />
+                        </div>
+
+                        <div>
+                            <label>Observaciones</label>
+                            <textarea
+                                name="observaciones"
+                                value={formData.observaciones}
+                                onChange={handleInputChange}
+                                rows="3"
+                            />
+                        </div>
+
+                        <button type="submit" disabled={formLoading}>
+                            {formLoading ? 'Creando...' : 'Crear Movimiento'}
+                        </button>
+                        <button type="button" onClick={resetForm}>
+                            Cancelar
+                        </button>
                     </form>
                 </div>
             )}
 
+            {error && !showForm && <div style={{color: 'red'}}>{error}</div>}
+
             {movimientos.length === 0 ? (
-                <p className="movimientos-no-data-message">No hay movimientos disponibles.</p>
+                <p>No hay movimientos disponibles.</p>
             ) : (
-                <table className="movimientos-table">
-                    <thead>
-                        <tr className="movimientos-table-header-row">
-                            <th className="movimientos-table-header">ID</th>
-                            <th className="movimientos-table-header">Tipo</th>
-                            <th className="movimientos-table-header">Cantidad</th>
-                            <th className="movimientos-table-header">ID Producto</th>
-                            <th className="movimientos-table-header">ID Proveedor</th>
-                            <th className="movimientos-table-header">Fecha</th>
-                            <th className="movimientos-table-header">Observaciones</th>
-                            <th className="movimientos-table-header">ID Usuario</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {movimientos.map((movimiento) => (
-                            <tr key={movimiento.id} className="movimientos-table-row">
-                                <td className="movimientos-table-data">{movimiento.id}</td>
-                                <td className="movimientos-table-data">
-                                    <span className={getTipoColor(movimiento.tipo)}>
-                                        {movimiento.tipo}
-                                    </span>
-                                </td>
-                                <td className="movimientos-table-data">{movimiento.cantidad}</td>
-                                <td className="movimientos-table-data">{movimiento.idProducto}</td>
-                                <td className="movimientos-table-data">{movimiento.idProveedor || 'N/A'}</td>
-                                <td className="movimientos-table-data">{formatDate(movimiento.fecha)}</td>
-                                <td className="movimientos-table-data movements-observations-cell">
-                                    {movimiento.observaciones || 'Sin observaciones'}
-                                </td>
-                                <td className="movimientos-table-data">{movimiento.idUsuario}</td>
+                <>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tipo</th>
+                                <th>Cantidad</th>
+                                <th>Producto</th>
+                                <th>Fecha</th>
+                                <th>Observaciones</th>
+                                <th>Acciones</th>
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            {currentMovimientos.map((movimiento) => {
+                                const producto = productos.find(p => p.id === movimiento.idProducto);
+                                return (
+                                    <tr key={movimiento.id}>
+                                        <td>{movimiento.id}</td>
+                                        <td className={getTipoClass(movimiento.tipo)}>
+                                            {movimiento.tipo}
+                                        </td>
+                                        <td>{movimiento.cantidad}</td>
+                                        <td>
+                                            {producto ? producto.nombre : 'Producto no encontrado'}
+                                        </td>
+                                        <td>{formatDate(movimiento.fecha)}</td>
+                                        <td>{movimiento.observaciones || 'Sin observaciones'}</td>
+                                        <td>
+                                            <button onClick={() => handleDelete(movimiento.id)}>
+                                                Eliminar
+                                            </button>
+                                        </td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+
+                    <div>
+                        <button 
+                            onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                            disabled={currentPage === 1}
+                        >
+                            Anterior
+                        </button>
+                        <span>Página {currentPage} de {totalPages}</span>
+                        <button 
+                            onClick={() => setCurrentPage(prev => 
+                                indexOfLastItem < movimientos.length ? prev + 1 : prev
+                            )}
+                            disabled={indexOfLastItem >= movimientos.length}
+                        >
+                            Siguiente
+                        </button>
+                    </div>
+                </>
             )}
             
-            <div className="movimientos-footer-button-container">
-                <button 
-                    onClick={() => navigate('/')}
-                    className="movimientos-button-home"
-                >
-                    Volver al Home
-                </button>
-            </div>
+            <button onClick={() => navigate('/')}>
+                Volver al Home
+            </button>
         </div>
     );
 }

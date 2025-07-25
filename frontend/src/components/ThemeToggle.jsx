@@ -1,16 +1,37 @@
-import { useTheme } from '../hooks/useTheme';
+import React from 'react';
+import { useThemeContext } from '../context/ThemeContext';
+import './ThemeToggle.css';
 
-export const ThemeToggle = () => {
-  const { theme, toggleTheme } = useTheme();
+/**
+ * Componente de botón para cambiar entre tema claro y oscuro
+ * @param {Object} props - Props del componente
+ * @param {string} props.position - Posición del botón ('fixed' por defecto)
+ * @param {string} props.className - Clases CSS adicionales
+ */
+const ThemeToggle = ({ 
+  position = 'fixed', 
+  className = '',
+  ...props 
+}) => {
+  const { theme, isDark, toggleTheme } = useThemeContext();
+
+  const handleClick = () => {
+    toggleTheme();
+  };
 
   return (
-    <button 
-      onClick={toggleTheme}
-      className="theme-toggle"
-      aria-label="Cambiar tema"
+    <button
+      className={`theme-toggle ${position === 'fixed' ? 'theme-toggle--fixed' : ''} ${className}`}
+      onClick={handleClick}
+      aria-label={`Cambiar a tema ${isDark ? 'claro' : 'oscuro'}`}
+      title={`Cambiar a tema ${isDark ? 'claro' : 'oscuro'}`}
+      {...props}
     >
-      {theme === 'light' ? '🌙' : '☀️'}
-      {theme === 'light' ? ' Modo Oscuro' : ' Modo Claro'}
+      <span className="theme-toggle__icon">
+        {isDark ? '☀️' : '🌙'}
+      </span>
     </button>
   );
 };
+
+export default ThemeToggle;

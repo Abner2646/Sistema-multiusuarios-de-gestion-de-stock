@@ -1,250 +1,390 @@
-/* Estilos generales del contenedor principal */
+/* src/styles/categorias.css - Nuevo diseño responsive usando variables del tema */
+
+/* Contenedor principal */
 #categorias-container {
-    padding: 20px;
-    font-family: Arial, sans-serif;
-    max-width: 1200px;
-    margin: 0 auto;
-    background-color: #f4f7f6;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: all var(--transition-normal);
 }
 
-/* Títulos */
+/* Título principal */
 .categorias-title {
-    text-align: center;
-    color: #333;
-    margin-bottom: 25px;
-    font-size: 2.2em;
-    border-bottom: 2px solid #007bff;
-    padding-bottom: 10px;
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 1rem;
+  position: relative;
 }
 
-.categorias-form-title {
-    color: #555;
-    margin-bottom: 20px;
-    font-size: 1.8em;
-    text-align: center;
-}
-
-/* Mensajes de estado (cargando, error, sin datos) */
-.categorias-loading,
-.categorias-no-data {
-    text-align: center;
-    color: #666;
-    font-size: 1.1em;
-    padding: 20px;
-    background-color: #e9ecef;
-    border-radius: 5px;
-    margin-top: 20px;
-}
-
-.categorias-error {
-    text-align: center;
-    color: #dc3545;
-    font-weight: bold;
-    font-size: 1.1em;
-    padding: 15px;
-    background-color: #ffe0e6;
-    border: 1px solid #dc3545;
-    border-radius: 5px;
-    margin-top: 20px;
+.categorias-title::after {
+  content: "📋";
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 1.5rem;
 }
 
 /* Contenedor de botones */
 .categorias-button-wrapper {
-    margin-bottom: 20px;
-    text-align: center;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
 }
 
-.categorias-button-wrapper-bottom {
-    margin-top: 30px;
-    text-align: center;
-}
-
-/* Estilos de botones base */
+/* Botones generales */
 .categorias-toggle-form-button,
+.categorias-button-home,
 .categorias-submit-button,
 .categorias-button-cancel,
 .categorias-button-edit,
-.categorias-button-delete,
-.categorias-button-home {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 1em;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    margin-right: 10px; /* Para espaciar botones */
+.categorias-button-delete {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+  font-family: inherit;
+  font-size: 1rem;
+  border: none;
+  margin: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
-/* Colores de botones específicos */
+/* Botón Agregar */
 .categorias-button-add {
-    background-color: #007bff;
-    color: white;
+  background-color: var(--primary-color);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-sm);
 }
 
 .categorias-button-add:hover {
-    background-color: #0056b3;
-    transform: translateY(-2px);
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
+.categorias-button-add::before {
+  content: "➕";
+}
+
+/* Botón Cancelar */
 .categorias-button-cancel {
-    background-color: #6c757d;
-    color: white;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
 }
 
 .categorias-button-cancel:hover {
-    background-color: #5a6268;
-    transform: translateY(-2px);
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-hover);
 }
 
+.categorias-button-cancel::before {
+  content: "❌";
+}
+
+/* Botón Guardar */
 .categorias-button-save {
-    background-color: #28a745;
-    color: white;
+  background-color: var(--success);
+  color: var(--text-inverse);
 }
 
 .categorias-button-save:hover {
-    background-color: #218838;
-    transform: translateY(-2px);
+  background-color: #0da271;
+  transform: translateY(-2px);
 }
 
-.categorias-button-loading {
-    background-color: #6c757d;
-    color: white;
-    cursor: not-allowed;
-    opacity: 0.8;
+.categorias-button-save::before {
+  content: "💾";
 }
 
+/* Botón Editar */
 .categorias-button-edit {
-    background-color: #ffc107;
-    color: black;
-    font-size: 0.9em;
-    padding: 5px 10px;
-    margin-right: 5px;
+  background-color: var(--info);
+  color: var(--text-inverse);
+  padding: 0.5rem 1rem;
 }
 
 .categorias-button-edit:hover {
-    background-color: #e0a800;
-    transform: translateY(-1px);
+  background-color: #2b6de0;
+  transform: translateY(-1px);
 }
 
+.categorias-button-edit::before {
+  content: "✏️";
+}
+
+/* Botón Eliminar */
 .categorias-button-delete {
-    background-color: #dc3545;
-    color: white;
-    font-size: 0.9em;
-    padding: 5px 10px;
+  background-color: var(--error);
+  color: var(--text-inverse);
+  padding: 0.5rem 1rem;
 }
 
 .categorias-button-delete:hover {
-    background-color: #c82333;
-    transform: translateY(-1px);
+  background-color: #e53e3e;
+  transform: translateY(-1px);
 }
 
+.categorias-button-delete::before {
+  content: "🗑️";
+}
+
+/* Botón Home */
 .categorias-button-home {
-    background-color: #6c757d;
-    color: white;
-    margin-right: 0; /* No need for right margin on last button */
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
 }
 
 .categorias-button-home:hover {
-    background-color: #5a6268;
-    transform: translateY(-2px);
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-hover);
+}
+
+.categorias-button-home::before {
+  content: "🏠";
+}
+
+/* Estado de carga */
+.categorias-button-loading {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.categorias-button-loading::before {
+  content: "⏳";
+}
+
+/* Mensajes */
+.categorias-loading,
+.categorias-error,
+.categorias-no-data {
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.2rem;
+  border-radius: 8px;
+  background-color: var(--bg-secondary);
+  margin: 2rem 0;
+}
+
+.categorias-error {
+  background-color: var(--error);
+  color: var(--text-inverse);
+}
+
+.categorias-error::before {
+  content: "⚠️ ";
 }
 
 /* Formulario */
 .categorias-form-container {
-    margin-bottom: 30px;
-    padding: 25px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background-color: #f9f9f9;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.categorias-form-title {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.categorias-form-title::before {
+  content: "📝";
+}
+
+.categorias-form {
+  display: flex;
+  flex-direction: column;
 }
 
 .categorias-form-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
 @media (min-width: 768px) {
-    .categorias-form-grid {
-        grid-template-columns: 1fr 1fr;
-    }
+  .categorias-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .categorias-form-group {
-    margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
 }
 
 .categorias-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
-    color: #555;
-    font-size: 0.95em;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.categorias-label::before {
+  content: "🔹";
 }
 
 .categorias-input {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 1em;
-    box-sizing: border-box; /* Ensures padding doesn't add to the width */
+  padding: 0.75rem;
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+  font-family: inherit;
+  font-size: 1rem;
 }
 
 .categorias-input:focus {
-    border-color: #007bff;
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
-    outline: none;
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--primary-light);
 }
 
 .categorias-form-actions {
-    margin-top: 25px;
-    text-align: right;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
 }
 
 /* Tabla */
 .categorias-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    overflow: hidden; /* Ensures rounded corners apply to table */
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  background-color: var(--bg-card);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
 }
 
 .categorias-table-header-row {
-    background-color: #007bff;
-    color: white;
-    text-align: left;
+  background-color: var(--primary-color);
+  color: var(--text-inverse);
 }
 
 .categorias-table-header {
-    padding: 12px 15px;
-    border: 1px solid #dee2e6;
-    font-weight: bold;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
 }
 
 .categorias-table-row {
-    background-color: #ffffff;
+  border-bottom: 1px solid var(--border-primary);
+  transition: background-color var(--transition-fast);
 }
 
 .categorias-table-row:nth-child(even) {
-    background-color: #f2f2f2;
+  background-color: var(--bg-secondary);
 }
 
 .categorias-table-row:hover {
-    background-color: #e9f5ff;
+  background-color: var(--bg-tertiary);
 }
 
 .categorias-table-data {
-    padding: 10px 15px;
-    border: 1px solid #dee2e6;
-    vertical-align: middle;
+  padding: 1rem;
+  color: var(--text-primary);
 }
 
 .categorias-actions-cell {
-    white-space: nowrap; /* Prevents buttons from wrapping */
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Botón inferior */
+.categorias-button-wrapper-bottom {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* Mensajes de error y carga */
+.categorias-loading::before {
+  content: "⏳";
+  margin-right: 0.5rem;
+}
+
+.categorias-no-data {
+  text-align: center;
+  padding: 2rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.categorias-no-data::before {
+  content: "📭";
+  margin-right: 0.5rem;
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+  #categorias-container {
+    padding: 1rem;
+  }
+  
+  .categorias-title {
+    font-size: 2rem;
+  }
+  
+  .categorias-table {
+    display: block;
+    overflow-x: auto;
+  }
+  
+  .categorias-form-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .categorias-actions-cell {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .categorias-button-edit,
+  .categorias-button-delete {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .categorias-form-title {
+    font-size: 1.3rem;
+  }
+  
+  .categorias-toggle-form-button,
+  .categorias-button-home {
+    width: 100%;
+    margin: 0.5rem 0;
+  padding: 1rem;
+  font-size: 1.1rem;
+  }
+  
+  .categorias-button-wrapper {
+    flex-direction: column;
+  }
 }

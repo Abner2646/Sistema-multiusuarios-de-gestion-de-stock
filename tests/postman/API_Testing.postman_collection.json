@@ -1,0 +1,57 @@
+{
+	"info": {
+		"name": "API Testing",
+		"_postman_id": "12345-67890-abcdef",
+		"version": "1.0.0",
+		"description": "Collection of API tests to validate functionality and relationships between entities."
+	},
+	"item": [
+		{
+			"name": "Create Product Without Relation",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"name\": \"Test Product\"}"
+				},
+				"url": {
+					"raw": "{{base_url}}/products",
+					"host": ["{{base_url}}"],
+					"path": ["products"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Product With Relation",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"name\": \"Test Product\", \"category_id\": \"1\"}"
+				},
+				"url": {
+					"raw": "{{base_url}}/products",
+					"host": ["{{base_url}}"],
+					"path": ["products"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Products",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/products",
+					"host": ["{{base_url}}"],
+					"path": ["products"]
+				}
+			},
+			"response": []
+		}
+	]
+}
