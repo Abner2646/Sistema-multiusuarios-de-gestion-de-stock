@@ -1,4 +1,4 @@
-/* Estilos para el componente ThemeToggle */
+/* Styles for the ThemeToggle component */
 .theme-toggle {
   width: 50px;
   height: 50px;
@@ -33,20 +33,20 @@
   box-shadow: var(--shadow-lg), 0 0 0 3px var(--primary-light);
 }
 
-/* Versión fixed (flotante) */
+/* Fixed version (floating) */
 .theme-toggle--fixed {
   position: fixed;
   top: 20px;
   right: 20px;
 }
 
-/* Icono del botón */
+/* Button icon */
 .theme-toggle__icon {
   display: block;
   line-height: 1;
 }
 
-/* Animación suave para el cambio de icono */
+/* Smooth animation for icon change */
 .theme-toggle__icon {
   transition: transform var(--transition-fast);
 }

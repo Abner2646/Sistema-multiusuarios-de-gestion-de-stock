@@ -3,10 +3,10 @@ import { useThemeContext } from '../context/ThemeContext';
 import './ThemeToggle.css';
 
 /**
- * Componente de botón para cambiar entre tema claro y oscuro
- * @param {Object} props - Props del componente
- * @param {string} props.position - Posición del botón ('fixed' por defecto)
- * @param {string} props.className - Clases CSS adicionales
+ * Button component to switch between light and dark theme
+ * @param {Object} props - Component Props
+ * @param {string} props.position - Button position ('fixed' by default)
+ * @param {string} props.className - Additional CSS Classes
  */
 const ThemeToggle = ({ 
   position = 'fixed', 
@@ -23,8 +23,8 @@ const ThemeToggle = ({
     <button
       className={`theme-toggle ${position === 'fixed' ? 'theme-toggle--fixed' : ''} ${className}`}
       onClick={handleClick}
-      aria-label={`Cambiar a tema ${isDark ? 'claro' : 'oscuro'}`}
-      title={`Cambiar a tema ${isDark ? 'claro' : 'oscuro'}`}
+      aria-label={`Switch to theme ${isDark ? 'light' : 'dark'}`}
+      title={`Change to theme ${isDark ? 'light' : 'dark'}`}
       {...props}
     >
       <span className="theme-toggle__icon">

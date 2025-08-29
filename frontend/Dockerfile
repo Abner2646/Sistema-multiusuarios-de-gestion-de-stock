@@ -3,15 +3,15 @@ FROM node:18-alpine
 
 WORKDIR /app
 
-# Instalar dependencias
+# Install dependencies
 COPY package*.json ./
 RUN npm install
 
-# Copiar código fuente
+# Copy source code
 COPY . .
 
-# Exponer puerto
+# Expose port
 EXPOSE 3000
 
-# Comando por defecto
+# Default command
 CMD ["npm", "start"]

@@ -1,13 +1,13 @@
 import React, { createContext, useContext } from 'react';
 import { useTheme } from '../hooks/useTheme';
 
-// Crear el contexto
+// Create the context
 const ThemeContext = createContext();
 
 /**
- * Proveedor del contexto de tema
- * @param {Object} props - Props del componente
- * @param {React.ReactNode} props.children - Componentes hijos
+ * Theme context provider
+ * @param {Object} props - Component Props
+ * @param {React.ReactNode} props.children - Child components
  */
 export const ThemeProvider = ({ children }) => {
   const themeData = useTheme();
@@ -20,14 +20,14 @@ export const ThemeProvider = ({ children }) => {
 };
 
 /**
- * Hook para usar el contexto de tema
- * @returns {Object} Datos del tema desde el contexto
+ * Hook to use the theme context
+ * @returns {Object} Topic data from context
  */
 export const useThemeContext = () => {
   const context = useContext(ThemeContext);
   
   if (context === undefined) {
-    throw new Error('useThemeContext debe ser usado dentro de un ThemeProvider');
+    throw new Error('useThemeContext must be used within a ThemeProvider');
   }
   
   return context;

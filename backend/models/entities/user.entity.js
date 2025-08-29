@@ -33,13 +33,13 @@ function initUser(sequelize) {
       allowNull: false,
       defaultValue: ['read']
     },
-    activo: {
+    active: {
       type: DataTypes.BOOLEAN,
       defaultValue: true
     },
-    idEmpresa: {
+    companyId: {
       type: DataTypes.INTEGER,
-      allowNull: true // El usuario debería crearse sin empresa asociada y después se le asigna
+      allowNull: true // The user should be created without an associated company and then assigned
     },
     googleId: {
       type: DataTypes.STRING,
@@ -49,12 +49,12 @@ function initUser(sequelize) {
   }, {
     sequelize,
     modelName: 'User',
-    tableName: 'usuarios',
+    tableName: 'users',
     timestamps: false,
     hooks: {
     beforeCreate: (user, options) => {
       if (!user.googleId && !user.password) {
-        throw new Error('La contraseña es obligatoria si no es un usuario de Google');
+        throw new Error('Password is required if you are not a Google user');
       }
     }
   }

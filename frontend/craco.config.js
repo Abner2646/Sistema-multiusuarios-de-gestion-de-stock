@@ -10,7 +10,7 @@ module.exports = {
   },
   webpack: {
     configure: (webpackConfig) => {
-      // Configuración adicional para hot reload
+      // Additional configuration for hot reload
       if (process.env.NODE_ENV === 'development') {
         webpackConfig.watchOptions = {
           poll: 1000,

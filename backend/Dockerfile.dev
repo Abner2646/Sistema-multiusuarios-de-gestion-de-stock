@@ -1,28 +1,28 @@
 # backend/Dockerfile.dev
 FROM node:18-alpine
 
-# Instalar herramientas para desarrollo
+# Install development tools
 RUN apk add --no-cache git
 
 WORKDIR /app
 
-# Variables de entorno para desarrollo
+# Environment variables for development
 ENV NODE_ENV=development
 
-# Copiar package.json primero
+# Copy package.json first
 COPY package*.json ./
 
-# Instalar dependencias incluyendo devDependencies
+# Install dependencies including devDependencies
 RUN npm install
 
-# Instalar nodemon globalmente si no está en package.json
+# Install nodemon globally if not in package.json
 RUN npm install -g nodemon
 
-# Copiar código fuente
+# Copy source code
 COPY . .
 
-# Exponer puertos (app y debugging)
+# Expose ports (app and debugging)
 EXPOSE 3001 9229
 
-# Comando con nodemon para hot reload
+# Command with nodemon for hot reload
 CMD ["npm", "run", "dev"]

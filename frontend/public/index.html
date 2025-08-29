@@ -2,23 +2,23 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <link rel="icon" type="image/png" href="/favicon2.png" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#000000" />
-  <meta name="description" content="Aplicación web full-stack con React, Express y PostgreSQL" />
-  <meta name="author" content="Tu Nombre" />
+  <meta name="description" content="Full-stack web application with React, Express, and PostgreSQL" />
+  <meta name="author" content="Abner Grgurich" />
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Mi Aplicación Web" />
-  <meta property="og:description" content="Sistema web moderno construido con tecnologías actuales" />
+  <meta property="og:title" content="My Web Application" />
+  <meta property="og:description" content="Modern web system built with current technologies" />
   <meta property="og:image" content="%PUBLIC_URL%/og-image.png" />
   
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:title" content="Mi Aplicación Web" />
-  <meta property="twitter:description" content="Sistema web moderno construido con tecnologías actuales" />
+  <meta property="twitter:title" content="My Web Application" />
+  <meta property="twitter:description" content="Modern web system built with current technologies" />
   <meta property="twitter:image" content="%PUBLIC_URL%/twitter-image.png" />
 
   <!-- Apple Touch Icon -->
@@ -34,21 +34,21 @@
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
-  <!-- Font Awesome for icons (opcional) -->
+  <!-- Font Awesome for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-  <title>Gesitón de stock</title>
+  <title>Stock management</title>
   
-  <!-- Inline CSS para loading spinner y optimizaciones iniciales -->
+  <!-- Inline CSS for loading spinner and initial optimizations -->
   <style>
-    /* Reset básico */
+    /* Basic reset */
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    /* Fuente base */
+    /* Base source */
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
         'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
@@ -60,7 +60,7 @@
       line-height: 1.6;
     }
 
-    /* Loading spinner mientras carga React */
+    /* Loading spinner while loading React */
     .loading-container {
       position: fixed;
       top: 0;
@@ -103,7 +103,7 @@
       100% { transform: rotate(360deg); }
     }
 
-    /* Fade out animation cuando React toma control */
+    /* Fade out animation when React take control */
     .loading-container.fade-out {
       opacity: 0;
       transition: opacity 0.5s ease-out;
@@ -121,7 +121,7 @@
       font-weight: 500;
     }
 
-    /* Estilos para desarrollo */
+    /* Styles for development */
     .development-banner {
       background: linear-gradient(90deg, #ff6b6b, #ee5a24);
       color: white;
@@ -149,38 +149,38 @@
 </head>
 
 <body data-env="%NODE_ENV%">
-  <!-- Banner de desarrollo 
+  <!-- Development banner
   <div class="development-banner">
-    🚧 MODO DESARROLLO - Esta aplicación está en desarrollo local
+    🚧 DEVELOPMENT MODE - This application is in local development
   </div>-->
 
-  <!-- Mensaje para usuarios sin JavaScript -->
+  <!-- Message for users without JavaScript -->
   <noscript>
     <div class="no-script-message">
-      <h2>🚨 JavaScript Requerido</h2>
-      <p>Esta aplicación necesita JavaScript para funcionar correctamente.</p>
-      <p>Por favor, habilita JavaScript en tu navegador y recarga la página.</p>
+      <h2>🚨 JavaScript Required</h2>
+      <p>This application requires JavaScript to work properly.</p>
+      <p>Please enable JavaScript in your browser and reload the page.</p>
       <p>
-        <strong>Instrucciones:</strong><br>
-        • Chrome/Firefox: Configuración → Privacidad y seguridad → Configuración del sitio → JavaScript<br>
-        • Safari: Preferencias → Seguridad → Habilitar JavaScript
+        <strong>Instructions:</strong><br>
+        • Chrome/Firefox: Settings → Privacy & Security → Site Settings → JavaScript<br>
+        • Safari: Preferences → Security → Enable JavaScript
       </p>
     </div>
   </noscript>
 
-  <!-- Loading screen mientras React carga -->
+  <!-- Loading screen while React loads -->
   <div id="loading" class="loading-container">
     <div class="loading-spinner"></div>
-    <div class="loading-text">Cargando aplicación</div>
-    <div class="loading-subtitle">Inicializando componentes...</div>
+    <div class="loading-text">Loading application</div>
+    <div class="loading-subtitle">Initializing components...</div>
   </div>
 
-  <!-- Contenedor principal donde React se monta -->
+  <!-- Main container where React is mounted -->
   <div id="root"></div>
 
-  <!-- Script para ocultar loading cuando React esté listo -->
+  <!-- Script to hide loading when React is ready -->
   <script>
-    // Ocultar loading screen cuando React tome control
+    // Hide loading screen when React takes control
     function hideLoading() {
       const loadingElement = document.getElementById('loading');
       if (loadingElement) {
@@ -191,7 +191,7 @@
       }
     }
 
-    // Detectar cuando React ha montado
+    // Detect when React has mounted
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
         if (mutation.type === 'childList') {
@@ -204,35 +204,33 @@
       });
     });
 
-    // Observar cambios en el div root
+    // Observe changes in the root div
     const rootElement = document.getElementById('root');
     if (rootElement) {
       observer.observe(rootElement, { childList: true });
     }
 
-    // Fallback: ocultar loading después de 10 segundos máximo
+    // Fallback: hide loading after 10 seconds maximum
     setTimeout(hideLoading, 10000);
 
-    // Console message para desarrolladores
+    // Console message for developers
     console.log(`
-    🚀 Aplicación Full-Stack
+    🚀 Full-Stack Application
     ========================
     Frontend: React 18
     Backend: Express + Sequelize
-    Base de datos: PostgreSQL
-    Containerización: Docker
+    Database: PostgreSQL
+    Containerization: Docker
     
-    Endpoints disponibles:
+    Available endpoints:
     • Frontend: http://localhost:3000
     • API: http://localhost:3001/api
     • pgAdmin: http://localhost:5050
     • Docs: Ver README.md
-    
-    Happy coding! 🎉
     `);
   </script>
 
-  <!-- Service Worker para PWA (opcional) -->
+  <!-- Service Worker para PWA-->
   <script>
     if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
       window.addEventListener('load', () => {

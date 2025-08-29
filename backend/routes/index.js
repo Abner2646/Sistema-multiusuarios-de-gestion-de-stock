@@ -1,38 +1,38 @@
 const express = require('express');
 const router = express.Router();
 
-// Importo rutas
-const productoRoutes = require('./producto.routes');
+// Import routes
+const productRoutes = require('./product.routes.js');
 const loginRoutes = require('./login.routes');
-const categoriaRoutes = require('./categoria.routes.js')
-const movimientoRoutes = require('./movimientos.routes.js')
-const empresaRoutes = require('./empresa.routes.js')
+const categoryRoutes = require('./category.routes.js')
+const transactionRoutes = require('./transaction.routes.js')
+const companyRoutes = require('./company.routes.js')
 const userRoutes = require('./user.routes.js')
-const singinRoutes = require('./signin.routes.js')
+const singUpRoutes = require('./signUp.routes.js')
 
-// Derivo rutas
-router.use('/productos', productoRoutes);
+// Derive routes
+router.use('/products', productRoutes);
 router.use('/login', loginRoutes);
-router.use('/categorias', categoriaRoutes);
-router.use('/movimientos', movimientoRoutes);
-router.use('/empresas', empresaRoutes);
-router.use('/usuarios', userRoutes)
-router.use('/register', singinRoutes)
+router.use('/categories', categoryRoutes);
+router.use('/transactions', transactionRoutes);
+router.use('/companies', companyRoutes);
+router.use('/users', userRoutes)
+router.use('/register', singUpRoutes)
 
-// Ruta de prueba
+// Test route
 router.get('/health', (req, res) => {
   res.status(200).json({
     status: 'OK',
-    message: 'API funcionando correctamente',
+    message: 'API working correctly',
     timestamp: new Date().toISOString(),
     environment: process.env.NODE_ENV || 'development'
   });
 });
 
-// Ruta de ejemplo
+// Example route
 router.get('/test', (req, res) => {
   res.json({
-    message: 'Endpoint de prueba',
+    message: 'Test endpoint',
     data: {
       backend: 'Express',
       database: 'PostgreSQL',

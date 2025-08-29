@@ -1,87 +1,87 @@
-/* ===== SISTEMA DE TEMAS - ARCHIVO CENTRAL REACT ===== */
+/* ===== THEME SYSTEM - REACT CENTRAL ARCHIVE ===== */
 
-/* Variables CSS para tema claro (por defecto) */
+/* CSS variables for the light theme (default) */
 :root {
-  /* Colores principales */
+  /* Main colors */
   --primary-color: #2563eb;
   --primary-hover: #1d4ed8;
   --primary-light: #dbeafe;
   
-  /* Colores de fondo */
-  --bg-primary: #e5e5e5;
+  /* Background colors */
+  --bg-primary: #e6e6e6;
   --bg-secondary: #f8fafc;
   --bg-tertiary: #f1f5f9;
   --bg-card: #ffffff;
   --bg-overlay: rgba(0, 0, 0, 0.1);
   
-  /* Colores de texto */
+  /* Text colors */
   --text-primary: #1e293b;
   --text-secondary: #64748b;
   --text-muted: #94a3b8;
   --text-inverse: #ffffff;
   
-  /* Colores de borde */
+  /* Border colors */
   --border-primary: #e2e8f0;
   --border-secondary: #cbd5e1;
   --border-hover: #94a3b8;
   
-  /* Colores de estado */
+  /* State colors */
   --success: #10b981;
   --warning: #f59e0b;
   --error: #ef4444;
   --info: #3b82f6;
   
-  /* Sombras */
+  /* Shades */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
   
-  /* Transiciones */
+  /* Transitions */
   --transition-fast: 0.15s ease-in-out;
   --transition-normal: 0.3s ease-in-out;
   --transition-slow: 0.5s ease-in-out;
 }
 
-/* Variables CSS para tema oscuro */
+/* CSS Variables for Dark Theme */
 [data-theme="dark"] {
-  /* Colores principales */
+  /* Main colors */
   --primary-color: #3b82f6;
   --primary-hover: #2563eb;
   --primary-light: #1e3a8a;
   
-  /* Colores de fondo */
+  /* Background colors */
   --bg-primary: #4d4d4d;
   --bg-secondary: #1a1a1a;
   --bg-tertiary: #2a2a2a;
   --bg-card: #171717;
   --bg-overlay: rgba(255, 255, 255, 0.1);
   
-  /* Colores de texto */
+  /* Text colors */
   --text-primary: #f5f5f5;
   --text-secondary: #d4d4d4;
   --text-muted: #a3a3a3;
   --text-inverse: #0a0a0a;
   
-  /* Colores de borde */
+  /* Border colors */
   --border-primary: #404040;
   --border-secondary: #525252;
   --border-hover: #737373;
   
-  /* Colores de estado */
+  /* State colors */
   --success: #22c55e;
   --warning: #fbbf24;
   --error: #f87171;
   --info: #60a5fa;
   
-  /* Sombras */
+  /* Shades */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
 }
 
-/* Estilos base */
+/* Base styles */
 body {
-  background-color: var(--bg-primary); /* <----- COLO DEL ÚLTIMO FONDO*/
+  background-color: var(--bg-primary);
   color: var(--text-primary);
   transition: background-color var(--transition-normal), color var(--transition-normal);
   margin: 0;
@@ -95,7 +95,7 @@ body {
   transition: background-color var(--transition-normal);
 }
 
-/* ===== CLASES UTILITARIAS ===== */
+/* ===== UTILITY CLASSES ===== */
 .bg-primary { background-color: var(--bg-primary); }
 .bg-secondary { background-color: var(--bg-secondary); }
 .bg-tertiary { background-color: var(--bg-tertiary); }
@@ -112,7 +112,7 @@ body {
 .shadow-md { box-shadow: var(--shadow-md); }
 .shadow-lg { box-shadow: var(--shadow-lg); }
 
-/* ===== ESTILOS PARA ELEMENTOS COMUNES ===== */
+/* ===== STYLES FOR COMMON ELEMENTS ===== */
 .card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-primary);

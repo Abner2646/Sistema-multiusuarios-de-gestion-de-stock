@@ -1,4 +1,3 @@
-/* src/styles/signUp.css */
 .register-container {
   display: flex;
   justify-content: center;
@@ -26,30 +25,7 @@
   font-weight: 600;
 }
 
-/*.google-auth-section {
-  margin-bottom: 1.25rem;
-}
-
-.divider {
-  display: flex;
-  align-items: center;
-  margin: 1.25rem 0;
-  color: var(--text-muted);
-}
-
-.divider hr {
-  flex: 1;
-  border: none;
-  border-top: 1px solid var(--border-primary);
-  margin: 0;
-}
-
-.divider span {
-  padding: 0 0.9375rem;
-  font-size: 0.875rem;
-}*/
-/*------------------------------------*/
-/* Botón de Google - Nuevo estilo */
+/* Google Button - New Style */
 .google-auth-section {
   margin-bottom: 1.5rem;
 }
@@ -95,14 +71,14 @@
   box-shadow: var(--shadow-sm);
 }
 
-/* Ícono de Google */
+/* Google icon */
 .google-icon {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
 }
 
-/* Divisor - Mejorado para coincidir con login.css */
+/* Divider - Improved to match login.css */
 .divider {
   position: relative;
   text-align: center;
@@ -207,9 +183,9 @@
   font-size: 0.75rem;
   text-align: center;
   line-height: 1.4;
-}*/
+}
 
-/* Estilos responsivos */
+/* Responsive styles */
 @media (max-width: 640px) {
   .register-container {
     padding: 1rem;

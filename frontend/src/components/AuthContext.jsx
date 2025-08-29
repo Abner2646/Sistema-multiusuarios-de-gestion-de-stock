@@ -34,8 +34,8 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (token) {
-      // Verificar si el token es válido - CORREGIR URL
-      axios.get('http://localhost:3001/api/profile', { // Cambiar puerto de 3000 a 3001
+      // Check if the token is valid - FIX URL
+      axios.get('http://localhost:3001/api/profile', { // Change port from 3000 to 3001
         headers: { Authorization: `Bearer ${token}` }
       })
       .then(response => {
@@ -45,7 +45,7 @@ export const AuthProvider = ({ children }) => {
         });
       })
       .catch((error) => {
-        console.error('Token inválido o expirado:', error);
+        console.error('Invalid or expired token:', error);
         localStorage.removeItem('token');
         dispatch({ type: 'LOGOUT' });
       });
@@ -53,7 +53,7 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = (userData) => {
-    // Asegurar que el token se guarde en localStorage si viene en userData
+    // Ensure the token is saved in localStorage if it comes in userData
     if (userData.token) {
       localStorage.setItem('token', userData.token);
     }
@@ -62,8 +62,8 @@ export const AuthProvider = ({ children }) => {
 
   const logout = async () => {
     try {
-      // CORREGIR URL del logout
-      await axios.post('http://localhost:3001/auth/logout', {}, { // Cambiar puerto de 3000 a 3001
+      // CORRECT logout URL
+      await axios.post('http://localhost:3001/auth/logout', {}, { // Change port from 3000 to 3001
         headers: { Authorization: `Bearer ${state.token}` }
       });
     } catch (error) {
@@ -74,7 +74,7 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // Función auxiliar para obtener datos del usuario desde el token JWT
+  // Helper function to get user data from the JWT token
   const getUserFromToken = (token) => {
     try {
       const payload = JSON.parse(atob(token.split('.')[1]));
@@ -86,7 +86,7 @@ export const AuthProvider = ({ children }) => {
         token: token
       };
     } catch (error) {
-      console.error('Error al decodificar token:', error);
+      console.error('Error decoding token:', error);
       return null;
     }
   };
@@ -96,7 +96,7 @@ export const AuthProvider = ({ children }) => {
       ...state,
       login,
       logout,
-      getUserFromToken // Exponer la función por si la necesitas en otros componentes
+      getUserFromToken // Expose the function in case you need it in other components
     }}>
       {children}
     </AuthContext.Provider>

@@ -3,41 +3,37 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 require('dotenv').config();
-
-
 const { sequelize } = require('./models');
 const routes = require('./routes');
-
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-//Modificaciones GOOGLE---------------------------------------------------------------------------------------------------------------------
-//------------------------------------------------------------------------------------------------------------------------------------------
+//Google oAuth------------------------------------------------------------------------------------------------
 const passport = require('passport');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const session = require('express-session');
 const jwt = require('jsonwebtoken');
 
-// Middleware básico
+// Basic Middleware
 app.use(cors({
   origin: 'http://localhost:3000',
   credentials: true
 }));
 app.use(express.json());
 
-// Configuración de sesiones
+// Session Configuration
 app.use(session({
-  secret: process.env.SESSION_SECRET || 'palabra',
+  secret: process.env.SESSION_SECRET || 'word',
   resave: false,
   saveUninitialized: false,
   cookie: { secure: false }
 }));
 
-// Inicializar Passport
+// Initialize Passport
 app.use(passport.initialize());
 app.use(passport.session());
 
-// Configuración de Google OAuth Strategy
+// Setting up Google OAuth Strategy
 passport.use(new GoogleStrategy({
   clientID: process.env.GOOGLE_CLIENT_ID,
   clientSecret: process.env.GOOGLE_CLIENT_SECRET,
@@ -46,7 +42,7 @@ passport.use(new GoogleStrategy({
   try {
     const { User } = require('./models/index');
     
-    // Buscar usuario existente por googleId
+    // Search existing user by googleId
     let existingUser = await User.findOne({ 
       where: { googleId: profile.id } 
     });
@@ -58,7 +54,7 @@ passport.use(new GoogleStrategy({
       });
     }
     
-    // Buscar si ya existe un usuario con ese email
+    // Find if a user with that email already exists
     let userByEmail = await User.findOne({ 
       where: { email: profile.emails[0].value } 
     });
@@ -74,7 +70,7 @@ passport.use(new GoogleStrategy({
       });
     }
     
-    // Crear nuevo usuario
+    // Create new user
     const newUser = await User.create({
       googleId: profile.id,
       email: profile.emails[0].value,
@@ -90,7 +86,7 @@ passport.use(new GoogleStrategy({
     });
     
   } catch (error) {
-    console.error('Error en Google OAuth:', error);
+    console.error('Error in Google OAuth:', error);
     return done(error, null);
   }
 }));
@@ -103,7 +99,7 @@ passport.deserializeUser((user, done) => {
   done(null, user);
 });
 
-// ¡IMPORTANTE! Las rutas de Google Auth ANTES que las otras rutas
+// Google Auth routes BEFORE other routes to avoid errors
 app.get('/auth/google',
   passport.authenticate('google', { scope: ['profile', 'email'] })
 );
@@ -117,7 +113,7 @@ app.get('/auth/google/callback',
         email: req.user.email,
         username: req.user.username,
         role: req.user.role || 'user',
-        idEmpresa: req.user.idEmpresa
+        companyId: req.user.companyId
       },
       process.env.JWT_SECRET || 'jwt-secret-key',
       { expiresIn: '7d' }
@@ -131,22 +127,22 @@ app.get('/auth/google/callback',
   }
 );
 
-// Ruta para logout
+// Route to logout
 app.post('/auth/logout', (req, res) => {
   req.logout((err) => {
     if (err) {
-      return res.status(500).json({ error: 'Error al cerrar sesión' });
+      return res.status(500).json({ error: 'Error logging out' });
     }
-    res.json({ message: 'Sesión cerrada exitosamente' });
+    res.json({ message: 'Session closed successfully' });
   });
 });
 
-// Middleware para verificar JWT
+// Middleware to verify JWT
 const verifyToken = (req, res, next) => {
   const token = req.headers.authorization?.split(' ')[1];
   
   if (!token) {
-    return res.status(401).json({ error: 'Token no proporcionado' });
+    return res.status(401).json({ error: 'Token not provided' });
   }
   
   try {
@@ -154,28 +150,26 @@ const verifyToken = (req, res, next) => {
     req.user = decoded;
     next();
   } catch (error) {
-    res.status(401).json({ error: 'Token inválido' });
+    res.status(401).json({ error: 'Invalid token' });
   }
 };
 
-
-//------------------------------------------------------------------------------------------------------------------------------------------
-//------------------------------------------------------------------------------------------------------------------------------------------
+//End of Google oAuth--------------------------------------------------------------------------------------------
 
 
-// Crea tablas si no existen
+// Create tables if not exist
 const syncDatabase = async () => {
   try {
     await sequelize.sync({ force: false }); 
-    console.log('Tablas sincronizadas correctamente');
+    console.log('Tables synchronized correctly');
   } catch (error) {
-    console.error('Error al sincronizar:', error);
+    console.error('Error synchronizing:', error);
   }
 };
-syncDatabase(); // Llamar antes de iniciar el servidor
+syncDatabase(); // Important: Call before starting the server
 
 
-// Middleware de seguridad
+// Security Middleware
 app.use(helmet());
 
 // CORS
@@ -184,7 +178,7 @@ app.use(cors({
   credentials: true
 }));
 
-// Middleware de parsing
+// Parsing Middleware
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
@@ -193,10 +187,10 @@ if (process.env.NODE_ENV !== 'test') {
   app.use(morgan('combined'));
 }
 
-// Rutas
+// Routes
 app.use('/api', routes);
 
-// Health check en la raíz
+// Health check at the root
 app.get('/health', (req, res) => {
   res.status(200).json({
     status: 'OK',
@@ -205,7 +199,7 @@ app.get('/health', (req, res) => {
   });
 });
 
-// Manejo de errores
+// Error handling
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({
@@ -214,19 +208,19 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Manejo de rutas no encontradas
+// Handling routes not found
 app.use('*', (req, res) => {
   res.status(404).json({ error: 'Route not found' });
 });
 
-// Inicializar servidor
+// Initialize server
 async function startServer() {
   try {
-    // Probar conexión a la base de datos
+    // Test connection to the database
     await sequelize.authenticate();
     console.log('✅ Database connection established successfully.');
     
-    // En desarrollo, sincronizar modelos
+    // In development, synchronize models
     if (process.env.NODE_ENV === 'development') {
       await sequelize.sync({ alter: false });
       console.log('✅ Database synchronized');
@@ -239,7 +233,7 @@ async function startServer() {
     });
   } catch (error) {
     console.error('❌ Unable to start server:', error);
-    // Continuar sin base de datos para desarrollo
+    // Continue without database for development
     app.listen(PORT, () => {
       console.log(`⚠️  Server started without database on port ${PORT}`);
     });
@@ -248,7 +242,7 @@ async function startServer() {
 
 startServer();
 
-// Manejo de cierre graceful
+// Graceful closing handling
 process.on('SIGTERM', async () => {
   console.log('SIGTERM received, shutting down gracefully');
   try {

@@ -1,8 +1,8 @@
 // routes/login.js
 const express = require('express');
 const router = express.Router();
-const LoginController = require('../controllers/sesion.controller.js');
+const LoginController = require('../controllers/session.controller.js');
 
-router.post('/', LoginController.login); //Iniciar sesión normal
+router.post('/', LoginController.login);
 
 module.exports = router;

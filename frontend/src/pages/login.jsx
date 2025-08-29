@@ -1,8 +1,7 @@
 import { useState, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import '../styles/login.css'; // Importación del archivo CSS
-//import '../styles/theme-override.css';
+import '../styles/login.css';
 
 export default function Login() {
     const [username, setUsername] = useState('');
@@ -19,29 +18,32 @@ export default function Login() {
             const res = await fetch('http://localhost:3001/api/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username, password }),
+                body: JSON.stringify({ 
+                    username: username.toLowerCase(), 
+                    password 
+                }),
             });
             
             if (!res.ok) throw new Error('Login failed');
             
             const data = await res.json();
             
-            // Guardar el token en localStorage
+            // Save the token to localStorage
             localStorage.setItem('token', data.token);
             
-            // Guardar datos del usuario
+            // Save user data
             login({ id: data.user.id, username: data.user.username });
             
             navigate('/');
         } catch (error) {
             console.error('Login error:', error);
-            const errorMessage = "Usuario o contraseña incorrectos. Por favor, inténtalo de nuevo.";
+            const errorMessage = "Incorrect username or password. Please try again.";
             const messageBox = document.createElement('div');
-            messageBox.className = 'login-error-message-box'; // Usar clase para el estilo
+            messageBox.className = 'login-error-message-box';
             messageBox.textContent = errorMessage;
             document.body.appendChild(messageBox);
             setTimeout(() => {
-                if (document.body.contains(messageBox)) { // Verificar si el elemento aún existe antes de intentar removerlo
+                if (document.body.contains(messageBox)) { // Check if the item still exists before attempting to remove it
                     document.body.removeChild(messageBox);
                 }
             }, 3000);
@@ -52,7 +54,7 @@ export default function Login() {
 
     const handleGoogleLogin = () => {
         setGoogleLoading(true);
-        // Redirigir al endpoint de OAuth en el backend
+        // Redirect to the OAuth endpoint on the backend
         window.location.href = 'http://localhost:3001/auth/google';
     };
 
@@ -60,11 +62,11 @@ export default function Login() {
         <div id="login-page-container">
             <div className="login-form-card">
                 <h1 className="login-title">
-                    Iniciar Sesión
+                    Login
                 </h1>
 
                 
-                {/* Botón de Google - Agregado antes del formulario */}
+                {/* Google Button - Added before the form */}
                 <div className="login-google-section">
                     <button 
                         onClick={handleGoogleLogin}
@@ -78,24 +80,24 @@ export default function Login() {
                             <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
                             <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
                         </svg>
-                        {googleLoading ? 'Conectando...' : 'Continuar con Google'}
+                        {googleLoading ? 'Connecting...' : 'Continue with Google'}
                     </button>
                     
                     <div className="login-divider">
-                        <span className="login-divider-text">o</span>
+                        <span className="login-divider-text">or</span>
                     </div>
                 </div>
                 
                 <form onSubmit={handleSubmit}>
                     <div className="login-form-group">
                         <label htmlFor="login-username-input" className="login-label">
-                            Usuario *
+                            User *
                         </label>
                         <input
                             type="text"
-                            id="login-username-input" // ID específico
-                            className="login-input" // Clase específica
-                            placeholder="Ingresa tu usuario"
+                            id="login-username-input"
+                            className="login-input"
+                            placeholder="Enter your username"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
                             required
@@ -104,13 +106,13 @@ export default function Login() {
 
                     <div className="login-form-group">
                         <label htmlFor="login-password-input" className="login-label">
-                            Contraseña *
+                            Password *
                         </label>
                         <input
                             type="password"
-                            id="login-password-input" // ID específico
-                            className="login-input" // Clase específica
-                            placeholder="Ingresa tu contraseña"
+                            id="login-password-input"
+                            className="login-input"
+                            placeholder="Enter your password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             required
@@ -120,14 +122,14 @@ export default function Login() {
                     <button 
                         type="submit" 
                         disabled={loading}
-                        className={`login-submit-button ${loading ? 'login-submit-button-loading' : ''}`} // Clases para el botón
+                        className={`login-submit-button ${loading ? 'login-submit-button-loading' : ''}`}
                     >
-                        {loading ? 'Iniciando sesión...' : 'Iniciar Sesión'}
+                        {loading ? 'Logging in...' : 'Log in'}
                     </button>
                 </form>
 
                 <div className="login-register-link-container">
-                    ¿No tienes una cuenta? <a href="/register" className="login-register-link">Regístrate</a>
+                    You don't have an account? <a href="/register" className="login-register-link">Sign up</a>
                 </div>
             </div>
         </div>

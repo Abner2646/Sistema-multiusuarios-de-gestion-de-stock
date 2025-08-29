@@ -1,11 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
 
 /**
- * Hook personalizado para gestionar el sistema de temas
- * @returns {Object} Objeto con el tema actual y funciones para manejarlo
+ * Custom hook to manage the theme system
+ * @returns {Object} Object with the current theme and functions to handle it
  */
 export const useTheme = () => {
-  // Función para obtener tema guardado
+  // Function to get saved theme
   const getStoredTheme = () => {
     try {
       return localStorage.getItem('theme');
@@ -15,7 +15,7 @@ export const useTheme = () => {
     }
   };
 
-  // Función para obtener preferencia del sistema
+  // Function to obtain system preference
   const getSystemTheme = () => {
     if (typeof window !== 'undefined' && window.matchMedia) {
       return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -23,12 +23,12 @@ export const useTheme = () => {
     return 'light';
   };
 
-  // Estado inicial del tema
+  // Initial state of the topic
   const [theme, setTheme] = useState(() => {
     return getStoredTheme() || getSystemTheme();
   });
 
-  // Función para aplicar tema al documento
+  // Function to apply theme to the document
   const applyTheme = useCallback((newTheme) => {
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('data-theme', newTheme);
@@ -43,33 +43,33 @@ export const useTheme = () => {
     setTheme(newTheme);
   }, []);
 
-  // Función para alternar tema
+  // Theme toggle function
   const toggleTheme = useCallback(() => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
     applyTheme(newTheme);
   }, [theme, applyTheme]);
 
-  // Función para establecer tema específico
+  // Function to set specific theme
   const setSpecificTheme = useCallback((newTheme) => {
     if (newTheme === 'light' || newTheme === 'dark') {
       applyTheme(newTheme);
     }
   }, [applyTheme]);
 
-  // Verificar si es tema oscuro
+  // Check if it is dark theme
   const isDark = theme === 'dark';
 
-  // Efecto para aplicar tema inicial y escuchar cambios del sistema
+  // Effect to apply initial theme and listen to system changes
   useEffect(() => {
-    // Aplicar tema inicial
+    // Apply initial theme
     applyTheme(theme);
 
-    // Escuchar cambios en preferencias del sistema
+    // Listen to changes in system preferences
     if (typeof window !== 'undefined' && window.matchMedia) {
       const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
       
       const handleSystemThemeChange = (e) => {
-        // Solo cambiar si no hay tema guardado manualmente
+        // Only change if there is no manually saved theme
         if (!getStoredTheme()) {
           applyTheme(e.matches ? 'dark' : 'light');
         }

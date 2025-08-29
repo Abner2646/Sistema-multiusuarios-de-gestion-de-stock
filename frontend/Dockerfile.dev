@@ -1,27 +1,27 @@
 # frontend/Dockerfile.dev
 FROM node:18-alpine
 
-# Instalar herramientas para hot reload
+# Install hot reload tools
 RUN apk add --no-cache git
 
 WORKDIR /app
 
-# Variables de entorno para hot reload
+# Environment variables for hot reload
 ENV CHOKIDAR_USEPOLLING=true
 ENV WATCHPACK_POLLING=true
 ENV FAST_REFRESH=true
 
-# Copiar package.json primero para aprovechar cache de Docker
+# Copy package.json first to take advantage of Docker caching
 COPY package*.json ./
 
-# Instalar dependencias
+# Install dependencies
 RUN npm install
 
-# Copiar código fuente
+# Copy source code
 COPY . .
 
-# Exponer puerto
+# Expose port
 EXPOSE 3000
 
-# Comando con hot reload habilitado
+# Command with hot reload enabled
 CMD ["npm", "start"]

@@ -1,9 +1,4 @@
-/* 
-LOGIN.CSS - Usando variables del sistema de temas
-Funciona automáticamente en tema claro y oscuro
-*/
-
-/* Contenedor principal de la página de login */
+/* Main container of the login page */
 #login-page-container {
   min-height: 100vh;
   display: flex;
@@ -14,7 +9,7 @@ Funciona automáticamente en tema claro y oscuro
   transition: background-color var(--transition-normal);
 }
 
-/* Card principal del formulario */
+/* Main card of the form */
 .login-form-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-primary);
@@ -32,7 +27,7 @@ Funciona automáticamente en tema claro y oscuro
   border-color: var(--border-hover);
 }
 
-/* Título del login */
+/* Login title */
 .login-title {
   color: var(--text-primary);
   font-size: 2rem;
@@ -42,7 +37,7 @@ Funciona automáticamente en tema claro y oscuro
   margin-top: 0;
 }
 
-/* Texto de clarificación */
+/* Clarification text */
 .login-clarification-text {
   color: var(--text-secondary);
   font-size: 0.9rem;
@@ -55,12 +50,12 @@ Funciona automáticamente en tema claro y oscuro
   border: 1px solid var(--border-primary);
 }
 
-/* Sección de Google */
+/* Google Section */
 .login-google-section {
   margin-bottom: 2rem;
 }
 
-/* Botón de Google */
+/* Google Button */
 .login-google-button {
   width: 100%;
   padding: 0.875rem 1rem;
@@ -102,14 +97,14 @@ Funciona automáticamente en tema claro y oscuro
   box-shadow: var(--shadow-sm);
 }
 
-/* Ícono de Google */
+/* Google icon */
 .login-google-icon {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
 }
 
-/* Divisor "o" */
+/* Divisor "or" */
 .login-divider {
   position: relative;
   text-align: center;
@@ -135,13 +130,13 @@ Funciona automáticamente en tema claro y oscuro
   z-index: 1;
 }
 
-/* Grupos de formulario */
+/* Form groups */
 .login-form-group {
   margin-bottom: 1.5rem;
   
 }
 
-/* Labels del formulario */
+/* Form labels */
 .login-label {
   display: block;
   color: var(--text-primary);
@@ -150,7 +145,7 @@ Funciona automáticamente en tema claro y oscuro
   margin-bottom: 0.5rem;
 }
 
-/* Inputs del formulario */
+/* Form inputs */
 .login-input {
   width: 100%;
   padding: 0.875rem;
@@ -179,7 +174,7 @@ Funciona automáticamente en tema claro y oscuro
   border-color: var(--border-hover);
 }
 
-/* Botón de submit */
+/* Submit button */
 .login-submit-button {
   width: 100%;
   padding: 0.875rem;
@@ -216,7 +211,7 @@ Funciona automáticamente en tema claro y oscuro
   box-shadow: var(--shadow-sm);
 }
 
-/* Contenedor del enlace de registro */
+/* Registration link container */
 .login-register-link-container {
   text-align: center;
   margin-top: 2rem;
@@ -224,7 +219,7 @@ Funciona automáticamente en tema claro y oscuro
   font-size: 0.95rem;
 }
 
-/* Enlace de registro */
+/* Registration link */
 .login-register-link {
   color: var(--primary-color);
   text-decoration: none;
@@ -237,7 +232,7 @@ Funciona automáticamente en tema claro y oscuro
   text-decoration: underline;
 }
 
-/* Mensaje de error */
+/* Error message */
 .login-error-message-box {
   position: fixed;
   top: 2rem;
@@ -255,7 +250,7 @@ Funciona automáticamente en tema claro y oscuro
   animation: slideInDown 0.3s ease-out, fadeOutUp 0.3s ease-in 2.7s forwards;
 }
 
-/* Animaciones para el mensaje de error */
+/* Animations for the error message */
 @keyframes slideInDown {
   from {
     opacity: 0;
@@ -352,7 +347,7 @@ Funciona automáticamente en tema claro y oscuro
   }
 }
 
-/* Estados de loading mejorados */
+/* Improved loading states */
 .login-google-button-loading::after,
 .login-submit-button-loading::after {
   content: '';
@@ -371,7 +366,7 @@ Funciona automáticamente en tema claro y oscuro
   100% { transform: rotate(360deg); }
 }
 
-/* Mejoras de accesibilidad */
+/* Accessibility improvements */
 .login-input:focus,
 .login-google-button:focus,
 .login-submit-button:focus,
@@ -380,7 +375,7 @@ Funciona automáticamente en tema claro y oscuro
   outline-offset: 2px;
 }
 
-/* Estados disabled mejorados */
+/* Improved disabled states */
 .login-google-button:disabled,
 .login-submit-button:disabled {
   opacity: 0.6;
